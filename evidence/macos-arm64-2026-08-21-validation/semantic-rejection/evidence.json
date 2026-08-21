@@ -1,0 +1,51 @@
+{
+  "candidate": {
+    "candidate_id": "off-by-one-ppn",
+    "expected_effect": "Appear fast while producing incorrect physical page numbers, demonstrating that throughput alone cannot authorize a systems-code change.",
+    "hypothesis": "Direct indexing should accelerate lookup, but this deliberately flawed fixture also shifts every mapped physical page number and must be rejected by semantic tests.",
+    "patch": "stored in candidate JSON; omitted from report",
+    "provenance": "OpenAI Codex interactive session, deliberately flawed negative control, 2026-08-21"
+  },
+  "configuration": {
+    "entries": 1024,
+    "lookups": 10000,
+    "min_speedup_percent": 5.0,
+    "samples": 3,
+    "seed": 1592593972
+  },
+  "correctness": {
+    "baseline_compile_exit": 0,
+    "baseline_self_test_exit": 0,
+    "candidate_compile_exit": 0,
+    "candidate_self_test_exit": 12
+  },
+  "criteria": {
+    "median_speedup": false,
+    "output_equivalence": false,
+    "p95_no_regression": false,
+    "patch_guard": true,
+    "self_test": false
+  },
+  "decision": "REJECT",
+  "environment": {
+    "compiler": "Apple clang version 17.0.0 (clang-1700.4.4.1)",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.0"
+  },
+  "generated_at_utc": "2026-08-21T09:57:47.777751+00:00",
+  "guard": {
+    "changed_paths": [
+      "target/ftl.c"
+    ],
+    "editable_lines": 6
+  },
+  "hashes": {
+    "baseline_ftl_c": "fdec75d9170c6dd87b186a206c8d96daab763214340e99b0be01a4f0595fb814",
+    "candidate_ftl_c": "0a5321aa6a8fe4ed4879c5647cfc6a3433f2022b9dc0ef237206f6f14c10d194"
+  },
+  "reasons": [
+    "candidate failed the unchanged FTL semantic self-test"
+  ],
+  "schema_version": 1,
+  "timings": null
+}
