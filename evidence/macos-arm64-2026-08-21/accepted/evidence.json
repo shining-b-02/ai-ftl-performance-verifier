@@ -1,0 +1,86 @@
+{
+  "candidate": {
+    "candidate_id": "direct-index-lookup",
+    "expected_effect": "Reduce lookup complexity from O(number of mapping entries) to O(1) without changing hit, miss, trim, or out-of-range behavior.",
+    "hypothesis": "The table maintains exactly one stable slot per logical page number, so indexing entries[lpn] preserves lookup semantics while removing the linear scan.",
+    "patch": "stored in candidate JSON; omitted from report",
+    "provenance": "OpenAI Codex interactive session, reviewed fixture, 2026-08-21"
+  },
+  "configuration": {
+    "entries": 4096,
+    "lookups": 150000,
+    "min_speedup_percent": 5.0,
+    "samples": 7,
+    "seed": 1592593972
+  },
+  "correctness": {
+    "baseline_compile_exit": 0,
+    "baseline_self_test_exit": 0,
+    "candidate_compile_exit": 0,
+    "candidate_self_test_exit": 0,
+    "paired_output_equivalence": true
+  },
+  "criteria": {
+    "median_speedup": true,
+    "output_equivalence": true,
+    "p95_no_regression": true,
+    "patch_guard": true,
+    "self_test": true
+  },
+  "decision": "ACCEPT",
+  "environment": {
+    "compiler": "Apple clang version 17.0.0 (clang-1700.4.4.1)",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.0"
+  },
+  "generated_at_utc": "2026-08-21T09:20:32.417050+00:00",
+  "guard": {
+    "changed_paths": [
+      "target/ftl.c"
+    ],
+    "editable_lines": 9
+  },
+  "hashes": {
+    "baseline_ftl_c": "fdec75d9170c6dd87b186a206c8d96daab763214340e99b0be01a4f0595fb814",
+    "candidate_ftl_c": "0b78751eb99b3f9d107c37aae583309fa11d6abf673679c5303ea972d8181328"
+  },
+  "reasons": [
+    "candidate output matched baseline for every paired deterministic trace",
+    "median speedup was 28589.27% against a 5.00% threshold",
+    "candidate p95 did not regress"
+  ],
+  "schema_version": 1,
+  "timings": {
+    "baseline_elapsed_ns": [
+      143356000,
+      117226000,
+      117430000,
+      117930000,
+      117626000,
+      117112000,
+      117977000
+    ],
+    "baseline_ns_per_lookup": {
+      "maximum": 955.7066666666667,
+      "median": 784.1733333333333,
+      "minimum": 780.7466666666667,
+      "p95": 955.7066666666667
+    },
+    "candidate_elapsed_ns": [
+      408000,
+      410000,
+      487000,
+      412000,
+      412000,
+      409000,
+      410000
+    ],
+    "candidate_ns_per_lookup": {
+      "maximum": 3.2466666666666666,
+      "median": 2.7333333333333334,
+      "minimum": 2.72,
+      "p95": 3.2466666666666666
+    },
+    "speedup_percent": 28589.268292682926
+  }
+}

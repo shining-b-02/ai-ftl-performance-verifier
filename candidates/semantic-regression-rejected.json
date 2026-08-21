@@ -1,0 +1,7 @@
+{
+  "candidate_id": "off-by-one-ppn",
+  "hypothesis": "Direct indexing should accelerate lookup, but this deliberately flawed fixture also shifts every mapped physical page number and must be rejected by semantic tests.",
+  "expected_effect": "Appear fast while producing incorrect physical page numbers, demonstrating that throughput alone cannot authorize a systems-code change.",
+  "patch": "diff --git a/target/ftl.c b/target/ftl.c\n--- a/target/ftl.c\n+++ b/target/ftl.c\n@@ -58,14 +58,10 @@ uint32_t ftl_lookup(const ftl_table_t *table, uint32_t lpn)\n {\n     /* AI_EDIT_BEGIN lookup */\n-    if ((table == NULL) || (table->entries == NULL)) {\n+    if ((table == NULL) || (table->entries == NULL) ||\n+        ((size_t)lpn >= table->entry_count)) {\n         return FTL_UNMAPPED;\n     }\n-    for (size_t index = 0U; index < table->entry_count; ++index) {\n-        const ftl_entry_t *entry = &table->entries[index];\n-        if (entry->valid && (entry->lpn == lpn)) {\n-            return entry->ppn;\n-        }\n-    }\n-    return FTL_UNMAPPED;\n+    const ftl_entry_t *entry = &table->entries[lpn];\n+    return entry->valid ? entry->ppn + 1U : FTL_UNMAPPED;\n     /* AI_EDIT_END lookup */\n }\n",
+  "provenance": "OpenAI Codex interactive session, deliberately flawed negative control, 2026-08-21"
+}

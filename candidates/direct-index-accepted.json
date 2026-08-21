@@ -1,0 +1,7 @@
+{
+  "candidate_id": "direct-index-lookup",
+  "hypothesis": "The table maintains exactly one stable slot per logical page number, so indexing entries[lpn] preserves lookup semantics while removing the linear scan.",
+  "expected_effect": "Reduce lookup complexity from O(number of mapping entries) to O(1) without changing hit, miss, trim, or out-of-range behavior.",
+  "patch": "diff --git a/target/ftl.c b/target/ftl.c\n--- a/target/ftl.c\n+++ b/target/ftl.c\n@@ -58,14 +58,13 @@ uint32_t ftl_lookup(const ftl_table_t *table, uint32_t lpn)\n {\n     /* AI_EDIT_BEGIN lookup */\n-    if ((table == NULL) || (table->entries == NULL)) {\n+    if ((table == NULL) || (table->entries == NULL) ||\n+        ((size_t)lpn >= table->entry_count)) {\n         return FTL_UNMAPPED;\n     }\n-    for (size_t index = 0U; index < table->entry_count; ++index) {\n-        const ftl_entry_t *entry = &table->entries[index];\n-        if (entry->valid && (entry->lpn == lpn)) {\n-            return entry->ppn;\n-        }\n+    const ftl_entry_t *entry = &table->entries[lpn];\n+    if (entry->valid && (entry->lpn == lpn)) {\n+        return entry->ppn;\n     }\n     return FTL_UNMAPPED;\n     /* AI_EDIT_END lookup */\n }\n",
+  "provenance": "OpenAI Codex interactive session, reviewed fixture, 2026-08-21"
+}
